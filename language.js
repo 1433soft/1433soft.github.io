@@ -7,7 +7,7 @@ function save(x){try{localStorage.setItem('ballvoice-language',x)}catch(e){}}
 let hash=decodeURIComponent(location.hash.slice(1));let queryLang=new URLSearchParams(location.search).get('lang');let chosen=langs.find(x=>x.toLowerCase()===hash.toLowerCase())||normalize(queryLang||remembered()||navigator.language);
 function apply(lang){chosen=lang;save(lang);document.documentElement.lang=lang;const selector=document.getElementById('language-select');if(selector)selector.value=lang;
 document.querySelectorAll('a[href^="/"]').forEach(link=>{const target=new URL(link.getAttribute('href'),location.href);target.searchParams.set('lang',lang);link.setAttribute('href',target.pathname+target.search+target.hash)});
-const h=home[lang];document.querySelectorAll('[data-home]').forEach(e=>e.textContent=h[Number(e.dataset.home)]);
+const h=home[lang];const termsTitle=document.querySelector('[data-terms-title]');if(termsTitle)termsTitle.textContent=h[5];document.querySelectorAll('[data-home]').forEach(e=>e.textContent=h[Number(e.dataset.home)]);
 document.querySelectorAll('section.language').forEach(e=>e.hidden=e.id!==lang);
 document.querySelectorAll('.translated-privacy').forEach(e=>e.hidden=e.dataset.lang!==lang);
 const pt=document.querySelector('[data-privacy-title]');if(pt)pt.textContent=lang==='es'?'Política de privacidad':privacy[lang].title;
