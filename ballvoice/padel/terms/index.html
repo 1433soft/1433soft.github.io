@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Términos y Condiciones | BallVoice Padel</title><style>body{margin:0;font:16px/1.7 Arial,sans-serif;background:#10151d;color:#f5f5f5}header,footer{background:#171e29;padding:20px}main{max-width:900px;margin:auto;padding:32px 20px 50px}h2{color:#ff9d50;margin-top:32px;font-size:21px}a{color:#ff9d50}nav{display:flex;flex-wrap:wrap;gap:8px 18px}section.language{border-top:1px solid #344152;margin-top:48px;padding-top:10px}section.language>h2{color:#f5f5f5;font-size:28px}h3{color:#ff9d50;font-size:21px;margin-top:32px}</style></head><body><header><a href="/">1433Soft</a></header><main>
-<h1>Términos y Condiciones — BallVoice™ Padel</h1>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Términos y Condiciones | BallVoice Padel</title><style>body{margin:0;font:16px/1.7 Arial,sans-serif;background:#10151d;color:#f5f5f5}header,footer{background:#171e29;padding:20px}main{max-width:900px;margin:auto;padding:32px 20px 50px}h2{color:#ff9d50;margin-top:32px;font-size:21px}a{color:#ff9d50}nav{display:flex;flex-wrap:wrap;gap:8px 12px}nav a{display:inline-block;padding:7px 12px;border:1px solid #526071;border-radius:8px;text-decoration:none}nav a[aria-current="true"]{background:#ff9d50;color:#10151d;border-color:#ff9d50}section.language[hidden]{display:none}section.language{border-top:1px solid #344152;margin-top:48px;padding-top:10px}section.language>h2{color:#f5f5f5;font-size:28px}h3{color:#ff9d50;font-size:21px;margin-top:32px}</style></head><body><header><a href="/">1433Soft</a></header><main>
+<h1>BallVoice™ Padel</h1>
 <nav aria-label="Idioma / Language">
 <a href="#es" lang="es">Español</a>
 <a href="#en" lang="en">English</a>
@@ -185,4 +185,31 @@
 <h3>10. Zustimmung</h3>
 <p>Die Nutzung von BallVoice™ gilt als Zustimmung zu diesen Allgemeinen Geschäftsbedingungen sowie zu allen besonderen Bedingungen für Funktionen, die eine gesonderte Zustimmung erfordern.</p>
 </section>
-</main><footer><a href="/ballvoice/privacy/">Política de privacidad / Privacy policy</a></footer></body></html>
+</main><script>
+(function () {
+  const sections = Array.from(document.querySelectorAll('section.language'));
+  const links = Array.from(document.querySelectorAll('nav a[href^="#"]'));
+  const ids = sections.map(section => section.id);
+  function resolveLanguage() {
+    const hash = decodeURIComponent(location.hash.slice(1));
+    const exact = ids.find(id => id.toLowerCase() === hash.toLowerCase());
+    if (exact) return exact;
+    const language = (navigator.language || 'es').toLowerCase();
+    if (language.startsWith('pt')) return language.startsWith('pt-pt') ? 'pt-PT' : 'pt-BR';
+    return ids.find(id => id.toLowerCase() === language.split('-')[0]) || 'es';
+  }
+  function showLanguage() {
+    const selected = resolveLanguage();
+    sections.forEach(section => { section.hidden = section.id !== selected; });
+    links.forEach(link => {
+      if (link.getAttribute('href') === '#' + selected) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+    document.documentElement.lang = selected;
+    const privacyLabels = {es:'Política de privacidad', en:'Privacy policy', fr:'Politique de confidentialité', it:'Informativa sulla privacy', de:'Datenschutzerklärung', 'pt-BR':'Política de privacidade', 'pt-PT':'Política de privacidade'};
+    document.getElementById('privacy-link').textContent = privacyLabels[selected];
+  }
+  window.addEventListener('hashchange', showLanguage);
+  showLanguage();
+})();
+</script><footer><a id="privacy-link" href="/ballvoice/privacy/">Política de privacidad</a></footer></body></html>
