@@ -4,8 +4,9 @@ const home={"es":["Desarrollo de aplicaciones móviles","Nuestras aplicaciones",
 function normalize(x){x=(x||'').toLowerCase();if(x.startsWith('pt'))return x.startsWith('pt-pt')?'pt-PT':'pt-BR';return langs.find(y=>y.toLowerCase()===x.split('-')[0])||'es'}
 function remembered(){try{return localStorage.getItem('ballvoice-language')}catch(e){return null}}
 function save(x){try{localStorage.setItem('ballvoice-language',x)}catch(e){}}
-let hash=decodeURIComponent(location.hash.slice(1));let chosen=langs.find(x=>x.toLowerCase()===hash.toLowerCase())||normalize(remembered()||navigator.language);
-function apply(lang){chosen=lang;save(lang);document.documentElement.lang=lang;document.querySelectorAll('[data-language]').forEach(a=>{if(a.dataset.language===lang)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+let hash=decodeURIComponent(location.hash.slice(1));let queryLang=new URLSearchParams(location.search).get('lang');let chosen=langs.find(x=>x.toLowerCase()===hash.toLowerCase())||normalize(queryLang||remembered()||navigator.language);
+function apply(lang){chosen=lang;save(lang);document.documentElement.lang=lang;const selector=document.getElementById('language-select');if(selector)selector.value=lang;
+document.querySelectorAll('a[href^="/"]').forEach(link=>{const target=new URL(link.getAttribute('href'),location.href);target.searchParams.set('lang',lang);link.setAttribute('href',target.pathname+target.search+target.hash)});
 const h=home[lang];document.querySelectorAll('[data-home]').forEach(e=>e.textContent=h[Number(e.dataset.home)]);
 document.querySelectorAll('section.language').forEach(e=>e.hidden=e.id!==lang);
 document.querySelectorAll('.translated-privacy').forEach(e=>e.hidden=e.dataset.lang!==lang);
@@ -13,6 +14,6 @@ const pt=document.querySelector('[data-privacy-title]');if(pt)pt.textContent=lan
 const back=document.querySelector('[data-privacy-back]');if(back)back.textContent=lang==='es'?'Volver al inicio':privacy[lang].back;
 const footer=document.querySelector('#privacy-link');if(footer)footer.textContent=h[4];
 }
-document.querySelectorAll('[data-language]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();apply(a.dataset.language);try{history.replaceState(null,'','#'+a.dataset.language)}catch(e){}}));
+const selector=document.getElementById('language-select');if(selector)selector.addEventListener('change',()=>{if(langs.includes(selector.value)){apply(selector.value);try{history.replaceState(null,'','#'+selector.value)}catch(e){}}});
 window.addEventListener('hashchange',()=>{const x=langs.find(y=>y.toLowerCase()===decodeURIComponent(location.hash.slice(1)).toLowerCase());if(x)apply(x)});apply(chosen);
 })();
